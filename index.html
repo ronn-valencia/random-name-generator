@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2025 Tech & Ops Year End Party</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              theatre: {
+                black: '#0f0505',   /* Deepest Red/Black */
+                dark: '#2a0a0a',    /* Dark Velvet */
+                red: '#7f1d1d',     /* Curtain Red */
+                gold: '#fbbf24',    /* Marquee Gold */
+                amber: '#d97706',   /* Aged Gold */
+                cream: '#fffdd0',   /* Bulb White */
+              },
+            },
+            fontFamily: {
+              serif: ['Georgia', 'Cambria', '"Times New Roman"', 'Times', 'serif'],
+              sans: ['"Trebuchet MS"', '"Lucida Grande"', '"Lucida Sans Unicode"', 'sans-serif'],
+            },
+            backgroundImage: {
+               'velvet': "url('https://www.transparenttextures.com/patterns/black-scales.png')",
+               'wood': "repeating-linear-gradient(90deg, #3f2e20 0px, #3f2e20 10px, #2a1d12 12px, #2a1d12 20px)",
+            },
+            animation: {
+              'spotlight': 'spotlight 4s ease-in-out infinite alternate',
+              'marquee': 'marquee 2s linear infinite',
+              'bulb-pulse': 'bulbPulse 1s ease-in-out infinite alternate',
+              'spring': 'spring 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
+              'zoom-in': 'zoomIn 0.5s ease-out forwards',
+              'shimmer': 'shimmer 3s infinite linear',
+              'spotlight-fall': 'spotlightFall 1s ease-out forwards',
+            },
+            keyframes: {
+              spotlight: {
+                '0%': { opacity: '0.8', transform: 'scale(1)' },
+                '100%': { opacity: '1', transform: 'scale(1.05)' },
+              },
+              bulbPulse: {
+                '0%': { textShadow: '0 0 5px #fbbf24, 0 0 10px #fbbf24' },
+                '100%': { textShadow: '0 0 20px #fbbf24, 0 0 30px #d97706' },
+              },
+              spring: {
+                '0%': { transform: 'scale(0.5)', opacity: '0' },
+                '100%': { transform: 'scale(1.5)', opacity: '1' },
+              },
+              zoomIn: {
+                '0%': { transform: 'scale(0.9)', opacity: '0' },
+                '100%': { transform: 'scale(1)', opacity: '1' },
+              },
+              shimmer: {
+                '0%': { backgroundPosition: '200% center' },
+                '100%': { backgroundPosition: '-200% center' },
+              },
+              spotlightFall: {
+                '0%': { opacity: '0', transform: 'scale(2) translateY(-100px)' },
+                '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+              }
+            }
+          },
+        },
+      };
+    </script>
+    <style>
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      
+      /* Marquee Bulb Effect */
+      .bulb-border {
+        border: 4px dotted #fbbf24;
+        box-shadow: 0 0 10px #d97706;
+      }
+
+      .curtain-shadow {
+         box-shadow: inset 0 0 100px rgba(0,0,0,0.8);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-theatre-black text-theatre-cream overflow-hidden font-sans">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
